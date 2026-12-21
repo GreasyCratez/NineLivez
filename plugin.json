@@ -1,0 +1,46 @@
+{
+  "name": "Nine Livez",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.5",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Nnlz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "NINE LIVEZ",
+  "knobs": [
+    {
+      "parameter": 5,
+      "label": "Voice"
+    },
+    {
+      "parameter": 2,
+      "label": "Effect"
+    },
+    {
+      "parameter": 1,
+      "label": "Dry"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 3,
+      "label": "Attack"
+    },
+    {
+      "parameter": 4,
+      "label": "Sustain"
+    },
+    {
+      "parameter": 7,
+      "label": "Tone"
+    }
+  ],
+  "file32": "VST/nine-livez-arm32.so",
+  "file64": "VST/nine-livez-arm64.so",
+  "description": "Tape-replay voices for guitar, bass or keys: it follows the notes you play (polyphonically) and plays nine old-tape voices: orchestra, cello, strings, flute, clarinet, saxophone, brass, low and high choir. Dry and Effect levels, Attack, Sustain, bypass, plus Tone, Wow, Track, Spread, Hiss, Poly and a BENT page of circuit bends. Voices are made from CC0 VSCO 2 CE and VCSL recordings printed to tape (the choirs are synthesised by us).",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

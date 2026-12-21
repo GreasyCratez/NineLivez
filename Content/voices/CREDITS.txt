@@ -1,0 +1,11 @@
+Nine Livez voices
+
+cello, strings, orchestra, flute, clarinet, brass: made from the VSCO 2 Community Edition (Versilian Studios), CC0 1.0
+  (public domain dedication), https://github.com/sgossner/VSCO-2-CE  - Cello, Violin and Viola Sections, Flute,
+  Clarinet, Trumpet, Tenor Trombone and F Horn, one mid-velocity sustain layer each.
+saxophone: made from the Versilian Community Sample Library (VCSL), CC0 1.0, https://github.com/sgossner/VCSL
+  - Tenor Saxophone, non-vibrato main layer.
+low-choir, high-choir: synthesised by GreasyCratez (tools/make_voices.py); no CC0 choir recordings were used.
+
+The recordings were re-tuned to A440, resampled to 16 kHz mono, "printed to tape" (wow, saturation, roll-off, hiss, 8 s
+fade) and trimmed in level by tools/make_voices_cc0.py. The originals are not included.

@@ -1,0 +1,21 @@
+{
+  "id": "nine-livez",
+  "name": "Nine Livez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/NineLivez",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Tape-replay voice pedal: play guitar, bass or keys into it and it follows your notes and plays nine old-tape voices (orchestra, cello, strings, flute, clarinet, sax, brass, two choirs). Dry, Effect, Attack, Sustain, Tone, Wow, tracking and circuit bends. Voices from CC0 recordings; the choirs are synthesised.",
+  "style": "pitch-vocal",
+  "tags": [
+    "tape",
+    "strings",
+    "choir",
+    "sampler",
+    "polyphonic",
+    "circuit-bent",
+    "pedal-style"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/NineLivez/v0.1.5/docs/screenshots/nine-livez.png"
+}

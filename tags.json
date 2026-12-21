@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "nine-livez",
+  "kind": "effect",
+  "style": "pitch-vocal",
+  "family": "Mod",
+  "tags": ["tape", "strings", "choir", "sampler", "polyphonic", "circuit-bent", "pedal-style"],
+  "clap": ["audio-effect", "pitch-correction", "stereo"],
+  "vst3": "Fx|Pitch Shift"
+}
