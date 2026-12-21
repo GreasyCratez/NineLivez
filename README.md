@@ -18,7 +18,7 @@ saxophone, brass, low choir and high choir. Effect plugin (stereo in and out). B
 | Engage | the footswitch: off = the input untouched (buffered bypass) |
 | Level, Tone, Wow, Track, Spread, Hiss, Poly | output trim, dark to bright tilt, extra tape wobble, detection sensitivity, stereo spread, hiss, most notes at once (1 to 6) |
 
-Two pages: **PEDAL** (the pedal and the OURS panel) and **BENT** (circuit bends: Capstan, Dropout, Pinch, Bias, Hum,
+Two pages: **PEDAL** (the 3D pedal and its control deck) and **BENT** (circuit bends: Capstan, Dropout, Pinch, Bias, Hum,
 Ghost, Tape, Bend; with Bend off the sound is bit-identical to stock).
 
 Play notes, not noise: it listens from E2 to E6, and one instrument at a time works best.
@@ -27,7 +27,7 @@ Play notes, not noise: it listens from E2 to E6, and one instrument at a time wo
 
 | Bank | Q-Link 1 to 4, top to bottom |
 |---|---|
-| 1 | Dry, Effect, Attack, Sustain (a row on the screen) |
+| 1 | Dry, Effect, Attack, Sustain |
 | 2 | Voice, Engage |
 | 3 | Level, Tone, Wow, Track |
 | 4 | Spread, Hiss, Poly |
@@ -82,7 +82,7 @@ with no code change (docs/DESIGN.md, "Voice sets").
 
 ## Status
 
-**Tested on an MPC Key 61** (MPC OS 3.11.0.12), 2026-12-20. Not tried on a 64-bit MPC or on an MPC Sample.
+**Tested on an MPC Key 61** (MPC OS 3.11.0.12): 0.1.5 on 2026-12-20, 0.2.0 on 2026-12-21 (0.2.0 changes the skin only). Not tried on a 64-bit MPC or on an MPC Sample.
 
 Measured on the PC (tests/dsp_test.cpp, 48 kHz, synthetic tones):
 
@@ -107,6 +107,9 @@ Measured on the PC (tests/dsp_test.cpp, 48 kHz, synthetic tones):
 
 ## Changes
 
+- **0.2.0** (2026-12-21): new 3D look. The pedal is a path-traced box on a butcher-block desk with live knob pointers, LED
+  and a red paw on the chosen voice; a black control deck beside it holds the four Q-Link banks and nine voice keys. Skin
+  only: sound, parameters, programs and Q-Links are unchanged.
 - **0.1.5** (2026-12-20): first public release. BENT Tape = Raw now does something: the bare tape head with no playback
   EQ, the opposite of Worn (a +9 dB high shelf from about 1 kHz, level-trimmed). The Greasy.wtf mark replaces the typed
   name on the pedal face and the OURS panel.

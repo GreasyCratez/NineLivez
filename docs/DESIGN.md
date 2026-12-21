@@ -67,7 +67,12 @@ bit-identical to stock (tested).
 
 ## Skin
 
-Drawn from code (`tools/make_skin.py`): a gloss white enamel box with four black knobs, the voice selector and list, the
-black cat on a tape keyboard of our own drawing with its tail curling into a 9, a footswitch and a red lamp; beside it the
-black OURS unit with a drawn tape path. The Greasy.wtf mark is the logo (`tools/gc_mark.py`). Q-Link bank 1 is a row
-(Dry, Effect, Attack, Sustain); the other banks are columns.
+0.2.0 (2026-12-21), the family's 3D pedal route (handbook pedal-3d-process.md, desk-and-margins.md):
+
+- `tools/face_paint.py` paints the flat print (our own art: the black cat on a tape keyboard with its tail curling into a
+  9, the voice list with paw prints, the Greasy.wtf mark via `tools/gc_mark.py`). `tools/face_geom.py` holds positions.
+- `tools/render_pedal.py` (Blender 5.x) bakes `tools/chassis/`: the plate, the desk (`-- --desk`, after
+  `python tools/desk_wood.py`) and the deck's knobs and footswitch (`-- --deck`). Checked in; a normal build needs no
+  Blender.
+- `tools/make_skin.py` draws the pointers, paw, LED and the black control deck (four columns, one per Q-Link bank; the
+  voice column has nine tape keys). The BENT page is the family board, unchanged.
