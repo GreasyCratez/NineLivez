@@ -82,14 +82,14 @@ with no code change (docs/DESIGN.md, "Voice sets").
 
 ## Status
 
-**Tested on an MPC Key 61** (MPC OS 3.11.0.12): 0.1.5 on 2026-12-20, 0.2.0 on 2026-12-21 (0.2.0 changes the skin only). Not tried on a 64-bit MPC or on an MPC Sample.
+**Tested on an MPC Key 61** (MPC OS 3.11.0.12): 0.1.5 on 2026-12-20, 0.2.0 on 2026-12-21. 0.2.1 (note detector change) has not been tried on an MPC yet. Not tried on a 64-bit MPC or on an MPC Sample.
 
 Measured on the PC (tests/dsp_test.cpp, 48 kHz, synthetic tones):
 
-- plucked saw, every semitone E2 to E6: 49 of 49 clean, latency median 12 ms (p90 36 ms), no wrong-note hops; two-note
-  chords (fifth, third, fourth, octave) 40 of 40 exact, triads 20 of 20, chord latency 17 to 33 ms;
-- piano-like tones (weak low fundamental, inharmonic partials): single notes 47 of 49 (F#2 and G2 trip an octave error),
-  fifths and thirds 20 of 20, fourths 8 of 10, triads 19 of 20, octave pairs 5 of 10 (the upper note is masked as a
+- plucked saw, every semitone E2 to E6: 49 of 49 clean, latency median 31 ms (p90 55 ms), no wrong-note hops; two-note
+  chords (fifth, third, fourth, octave) 40 of 40 exact, triads 20 of 20, chord latency 33 to 55 ms;
+- piano-like tones (weak low fundamental, inharmonic partials): single notes 49 of 49,
+  fifths, thirds and fourths 30 of 30, triads 20 of 20, octave pairs 6 of 10 (the upper note is masked as a
   harmonic);
 - voice pitch: worst error 6.2 cents over 9 voices x 4 notes (includes the baked wow);
 - CPU: 0.3 % of one PC core for busy chords. The MPC's ARM core is slower and the load there has not been measured.
@@ -98,7 +98,7 @@ Measured on the PC (tests/dsp_test.cpp, 48 kHz, synthetic tones):
 ## Limits
 
 - Pitch bends are not followed (semitone steps), and there are at most 6 notes at once.
-- Latency is 12 ms or more by design: a note cannot be named before a little of it has been heard.
+- Latency is about 30 ms or more by design: a note cannot be named before a little of it has been heard.
 - The range is E2 to E6.
 - Some registers are stretched a long way from the nearest recording (the low end of the flute and the top of the brass
   most of all).
@@ -107,6 +107,9 @@ Measured on the PC (tests/dsp_test.cpp, 48 kHz, synthetic tones):
 
 ## Changes
 
+- **0.2.1** (2026-12-26): fewer wrong and extra notes on sources with strong harmonics, such as acoustic guitar and
+  violin. A note has to hold longer before it starts and stops, so notes start about 20 ms later. It reduces false
+  notes, it does not remove them ([issue 1](https://github.com/GreasyCratez/NineLivez/issues/1)).
 - **0.2.0** (2026-12-21): new 3D look. The pedal is a path-traced box on a butcher-block desk with live knob pointers, LED
   and a red paw on the chosen voice; a black control deck beside it holds the four Q-Link banks and nine voice keys. Skin
   only: sound, parameters, programs and Q-Links are unchanged.

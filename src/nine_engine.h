@@ -12,7 +12,7 @@
 // Detector: a bank of 49 semitone band-pass resonators (E2 .. E6) fed from a decimation chain (4 octave groups at
 // fs/32, fs/16, fs/8, fs/4, so the low bands are cheap), each with an envelope follower. Every ~2.7 ms (128 input
 // samples) it picks the local maxima of the 49 envelopes, drops those that are harmonics of a louder note one octave /
-// a twelfth / two octaves / ... below, applies hysteresis (2 hops to switch on, 4 below the off threshold to switch off)
+// a twelfth / two octaves / ... below, applies hysteresis (8 hops to switch on, 16 below the off threshold to switch off)
 // and caps the count at the Poly setting. No allocation, no locks, no I/O in process().
 //
 // Voices: Content/voices/<voice>/<note>.wav (16 bit, any rate, mono or stereo), 13 roots a major third apart in our
@@ -41,7 +41,9 @@ constexpr int kNumNotes = 49;                // E2 .. E6
 constexpr int kNumVoices = 9;                // the panel's list
 constexpr int kMaxPlayers = 6;
 constexpr int kHop = 128;                    // detector decision interval, in input samples
-constexpr float kPi = 3.14159265358979f;
+constexpr int kOnHops = 8;                   // decisions a note must hold before it starts (~21 ms: outlasts pick noise)
+constexpr int kOffHops = 16;                 // decisions it must be gone before it stops (~43 ms: fewer flicker restarts)
+constexpr float kPi =3.14159265358979f;
 
 static const char* const kVoiceFolders[kNumVoices] = { "orchestra", "cello", "strings", "flute", "clarinet", "saxophone",
                                                        "brass", "low-choir", "high-choir" };
@@ -204,12 +206,12 @@ private:
             if (cand[i])
             {
                 down_[i] = 0;
-                if (!on_[i] && ++up_[i] >= 2) { on_[i] = true; up_[i] = 0; }
+                if (!on_[i] && ++up_[i] >= kOnHops) { on_[i] = true; up_[i] = 0; }
             }
             else
             {
                 up_[i] = 0;
-                if (on_[i] && ++down_[i] >= 4) { on_[i] = false; down_[i] = 0; }
+                if (on_[i] && ++down_[i] >= kOffHops) { on_[i] = false; down_[i] = 0; }
             }
         }
     }
